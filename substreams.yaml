@@ -1,0 +1,31 @@
+specVersion: v0.1.0
+package:
+  name: evm_token_metadata_foundational_store
+  version: v0.1.0
+  description: Token metadata module for Foundational Store (ERC20, ERC721, etc.)
+
+imports:
+  erc20_metadata: https://github.com/pinax-network/substreams-evm-tokens/releases/download/erc20-metadata-v0.2.1/evm-erc20-metadata-v0.2.1.spkg
+
+binaries:
+  default:
+    type: wasm/rust-v1
+    file: ./target/wasm32-unknown-unknown/release/token_metadata_foundational_store.wasm
+
+protobuf:
+  files:
+    - foundational-store.proto
+    - token-metadata.proto
+  importPaths:
+    - ./proto
+
+modules:
+  - name: metadata_to_foundational_store
+    kind: map
+    doc: Convert token metadata to Foundational Store format
+    inputs:
+      - map: erc20_metadata:map_events
+    output:
+      type: proto:foundational_store.v1.Entries
+
+network: mainnet

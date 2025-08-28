@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package foundational_store.v1;
+
+message Entry {
+  bytes key   = 1;
+  bytes value = 2;
+}
+
+message Entries {
+  repeated Entry entries = 1;
+}
