@@ -1,4 +1,4 @@
-ENDPOINT ?= mainnet.eth.streamingfast.io:443 # OR eth.substreams.pinax.network:443
+ENDPOINT ?= eth.substreams.pinax.network:443 # OR eth.substreams.pinax.network:443
 START_BLOCK ?= 483000
 STOP_BLOCK ?= 486000
 MODULE ?= metadata_to_foundational_store
